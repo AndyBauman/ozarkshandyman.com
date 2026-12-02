@@ -2,3 +2,9 @@ __pycache__/
 *.pyc
 .vercel/
 .vercel
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.tsbuildinfo

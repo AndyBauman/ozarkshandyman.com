@@ -1,0 +1,24 @@
+{
+  "name": "ozarkshandyman",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && tsx scripts/seo-check.ts && tsx scripts/check-legacy-urls.ts",
+    "start": "next start",
+    "indexnow": "tsx scripts/submit-indexnow.ts",
+    "seo": "tsx scripts/seo-check.ts"
+  },
+  "dependencies": {
+    "next": "^15.5.4",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "schema-dts": "^1.1.5"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  }
+}

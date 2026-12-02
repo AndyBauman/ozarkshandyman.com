@@ -1,0 +1,178 @@
+import type { TownDeep } from "../town-types";
+
+export const groupD: Record<string, TownDeep> = {
+  "fair-grove": {
+    quick:
+      "Fair Grove, Missouri handyman visits cover doors, fences, decks, gutters, and punch lists in this northern Greene County town. Email photos for a clear estimate. Electrical, plumbing, gas, HVAC, and structural work is referred out.",
+    landmarks: ["Fair Grove is north of Springfield on the way toward the Osage plains.", "Highway 65 is the corridor people use to describe the drive.", "Strafford is southeast. Walnut Grove is farther northwest."],
+    housingEra: "Small-town Greene County houses, older streets near the center and newer edges, with more yard and fence than a Springfield neighborhood.",
+    repairs: [
+      { name: "Fence lines", reason: "Open north-county wind leans gates and corner posts." },
+      { name: "Deck boards", reason: "Sun and freeze-thaw loosen backyard decks." },
+      { name: "Door swelling", reason: "Humidity reaches Fair Grove on the same pattern as Springfield." },
+      { name: "Gutter debris", reason: "Yard trees drop leaves into short runs." },
+      { name: "Drywall cracks", reason: "Ordinary settling shows at door corners." },
+      { name: "Outbuilding trim", reason: "Sheds and shops lose caulk and a pedestrian door sags." },
+    ],
+    paragraphs: [
+      "Fair Grove is a Greene County city north of Springfield. The drive is longer than Nixa and shorter than Bolivar. A bundled list makes the trip sensible. A single screw might not, and the estimate will say so.",
+      "Inside the city, confirm Fair Grove's own rules before you build. Unincorporated land around it is Greene County Resource Management, which publishes building regulations and does not offer same-day permits.",
+      "Houses here often include a shed or a longer fence. Put those items in the same email as the sticking door. We can repair a shop door. We cannot wire the shop.",
+      "North-county storms are still the Springfield National Weather Service's warning area. After wind, photograph the fence and the gutter face.",
+    ],
+    faqs: [
+      { q: "Is Fair Grove in Greene County?", a: "Yes. It is north of Springfield, not in Polk or Dallas County." },
+      { q: "Do you come up Highway 65?", a: "Yes. The computed drive time is from downtown Springfield to central Fair Grove." },
+      { q: "What should the email include?", a: "The street, photos, and whether a shop or fence is part of the list." },
+      { q: "Are acreage fences in scope?", a: "The bad section and the gate, yes. Miles of farm fence, no." },
+      { q: "Who permits an addition?", a: "The city if you are inside Fair Grove, Greene County if you are not. We do not pull the permit." },
+      { q: "Can you repair a deck stair?", a: "Treads and rails, if the stringers and posts are sound." },
+      { q: "Is there a same-day option?", a: "No." },
+    ],
+  },
+  "ash-grove": {
+    quick:
+      "Ash Grove handyman repairs serve this northwest Greene County town: doors, fences, decks, gutters, and small interior lists. Send photos. We estimate by email before scheduling. Licensed trades are referred out.",
+    landmarks: ["Ash Grove is northwest of Springfield, past Willard.", "The historic small-town center is separate from the edge lots.", "Walnut Grove is north. Willard is the closer Springfield-side town."],
+    housingEra: "A small Greene County town with older in-town houses and later homes on larger lots. Outbuildings are common.",
+    repairs: [
+      { name: "Older doors", reason: "In-town wood doors swell and the screws in the hinges strip." },
+      { name: "Shop doors", reason: "Pedestrian doors on outbuildings sag." },
+      { name: "Fence posts", reason: "Open ground and wet seasons lean longer runs." },
+      { name: "Gutter hangers", reason: "Leaf weight pulls spikes out of fascia." },
+      { name: "Porch trim", reason: "Weather opens joints on older porches." },
+      { name: "Drywall in the house", reason: "Nail pops and holes, separate from any plaster that is failing broadly." },
+    ],
+    paragraphs: [
+      "Ash Grove is the northwest Greene County town past Willard. People search Springfield and forget it. The houses still need latches, gates, and gutter joints.",
+      "The drive is long enough that the email should hold the whole list. We would rather quote four items once than hear about the gate after we are back in Springfield.",
+      "Greene County building rules cover unincorporated land. Ash Grove city limits are a separate check. Trade work is referred either way.",
+      "Wind on this side of the county is the fence problem. A photo of the post in the ground tells us if a brace is honest or if the post is done.",
+    ],
+    faqs: [
+      { q: "How far is Ash Grove?", a: "Northwest of Willard. This page publishes the computed minutes from downtown Springfield." },
+      { q: "Do you repair historic storefronts?", a: "No. Houses and their outbuildings only." },
+      { q: "What is a good Ash Grove list?", a: "A door, a gate, a gutter joint, and a porch trim piece." },
+      { q: "Can you match old trim?", a: "Small repairs, sometimes. A full porch replication is a carpenter." },
+      { q: "Are septic systems your job?", a: "No. That is the health department and an installer." },
+      { q: "Do you clean gutters before repairing them?", a: "If the photo shows debris hiding the joint, cleaning and repair can be one estimate." },
+      { q: "What is out of scope?", a: "Electrical, plumbing, gas, HVAC, and structural rebuilds." },
+    ],
+  },
+  "walnut-grove": {
+    quick:
+      "Walnut Grove, Missouri is a small northern Greene County town. Handyman visits cover fences, doors, decks, gutters, and punch lists. Email photos for an estimate. Permit and trade work is referred to the proper office.",
+    landmarks: ["Walnut Grove sits north of Ash Grove in Greene County.", "Bolivar in Polk County is the next city north.", "Fair Grove is to the east, a different highway conversation."],
+    housingEra: "Small-town and edge-of-town houses, older blocks and newer lots, with sheds and fence line more often than subdivision covenants.",
+    repairs: [
+      { name: "Gates on longer fences", reason: "Posts move in open ground." },
+      { name: "Door adjustments", reason: "Humidity and loose hinges, in town and on the edge." },
+      { name: "Deck rails", reason: "Weather loosens outdoor rails that are the main exit from the back door." },
+      { name: "Gutter debris", reason: "The town's namesake trees are a hint. Leaves fill gutters." },
+      { name: "Screen tears", reason: "Wind on the north side of the county shreds mesh." },
+      { name: "Drywall patches", reason: "Holes and nail pops in otherwise simple houses." },
+    ],
+    paragraphs: [
+      "Walnut Grove is easy to confuse with a street name. It is a Greene County town north of Ash Grove. If you searched it, you probably live there and are tired of Springfield companies that stop at Willard.",
+      "We come for a real list. Photos of each item, including the shed door if it is part of the problem. The computed drive from downtown Springfield is on this page.",
+      "Unincorporated surroundings follow Greene County's published building rules. Inside town, ask city hall before a project that changes structure. We repair. We do not permit.",
+      "Bolivar is the next stop north and has its own page, including city building inspections. Do not use Walnut Grove's page for a Bolivar address.",
+    ],
+    faqs: [
+      { q: "Which county is Walnut Grove in?", a: "Greene County. Bolivar, just north, is Polk County." },
+      { q: "Is the drive practical?", a: "For several items, yes. The estimate shows travel honestly." },
+      { q: "Do walnut trees change the gutter job?", a: "Any mature hardwood does. Cleaning is debris. A sagging run is repair." },
+      { q: "Can you fix a shed door?", a: "Yes, if it is a door problem and not a leaning building." },
+      { q: "What photos of a fence help?", a: "The gate, both posts, and a shot down the run so we see how much is actually bad." },
+      { q: "Do you handle rentals here?", a: "Yes. Say if the house is vacant." },
+      { q: "Who do you refer?", a: "Licensed electrical, plumbing, gas, HVAC, and structural contractors." },
+    ],
+  },
+  sparta: {
+    quick:
+      "Sparta, Missouri handyman work covers doors, decks, fences, screens, and punch lists in this small Christian County town southeast of Ozark. Send photos. County and trade permits are not part of the visit.",
+    landmarks: ["Sparta is southeast of Ozark in Christian County.", "The ridges and the drive toward Taney County change the lots.", "Ozark's county building office is the unincorporated permit desk for this county."],
+    housingEra: "Small-town Christian County houses and nearby rural-suburban homes, with decks and fences on lots that are not subdivision-tight.",
+    repairs: [
+      { name: "Deck rails", reason: "Exposed ridges weather outdoor wood faster." },
+      { name: "Screens", reason: "Wind tears porch mesh." },
+      { name: "Fence gates", reason: "Posts shift on sloped or open lots." },
+      { name: "Door rub", reason: "Humidity plus a little settlement sticks doors." },
+      { name: "Gutter joints", reason: "Leaf debris and a hard rain find a loose miter." },
+      { name: "Caulk", reason: "South sun pulls exterior beads off trim." },
+    ],
+    paragraphs: [
+      "Sparta is southeast of Ozark, still Christian County, and it is a different drive from Nixa's subdivisions. Lots are smaller-town and more open. Decks and screens show the weather.",
+      "Christian County Resource Management in Ozark permits unincorporated areas and wants applications in person. Sparta city limits may differ. We will tell you to call them when the work is bigger than a repair.",
+      "Bundle the list. Sparta is not a five-minute Springfield neighborhood, so one email with every photo is the useful way to start.",
+      "Forsyth and Branson are farther south and east. If you are actually in those cities, use their pages so the county note is Taney, not Christian.",
+    ],
+    faqs: [
+      { q: "Is Sparta near Ozark?", a: "Yes, southeast of the county seat. The computed drive on this page starts at downtown Springfield." },
+      { q: "What jobs fit?", a: "Doors, deck rails, gates, screens, gutter joints, and caulk." },
+      { q: "Do you rebuild hillside decks?", a: "No. We repair sound frames. A failed post or ledger is a builder and maybe a permit." },
+      { q: "Which office permits county land?", a: "Christian County Resource Management, 1106 W. Jackson in Ozark." },
+      { q: "Can photos replace a site visit for the estimate?", a: "They are how the estimate starts. If photos are not enough, we will say what is missing instead of guessing a price." },
+      { q: "Are small jobs accepted?", a: "Yes, especially if two or three ride together." },
+      { q: "What is referred?", a: "Licensed trades and structural work." },
+    ],
+  },
+  billings: {
+    quick:
+      "Billings, Missouri sits in western Christian County toward Lawrence County. Handyman visits cover fences, doors, gutters, decks, and drywall. Email photos for an estimate before any work is scheduled.",
+    landmarks: ["Billings is west of Clever and Republic, near the Lawrence County line.", "Mount Vernon and Aurora are the Lawrence County cities farther west.", "Open ground here is harder on fences than a Nixa cul-de-sac."],
+    housingEra: "Small-town houses, older blocks and newer edges, with wind exposure and fewer large HOA rules.",
+    repairs: [
+      { name: "Wind-blown fences", reason: "West-side open lots drop gates." },
+      { name: "Gutter spikes", reason: "Wind and debris pull hangers loose." },
+      { name: "Door adjustments", reason: "Seasonal humidity sticks doors." },
+      { name: "Siding corners", reason: "Hail and wind crack vinyl at the corners first." },
+      { name: "Deck fasteners", reason: "Sun cups boards on uncovered decks." },
+      { name: "Drywall holes", reason: "Ordinary family and rental wear." },
+    ],
+    paragraphs: [
+      "Billings is the western Christian County town people drive through between Republic and Mount Vernon. Fence and gutter problems show the wind more than they show a building boom.",
+      "Christian County permits unincorporated land from Ozark. Lawrence County, just west, publishes that it has no county building code in unincorporated areas and still requires septic permits. Know which county the parcel is in.",
+      "A Billings list should include the windward side of the house if the damage is exterior. One photo of the west wall answers questions a close-up of a crack does not.",
+      "We estimate by email. There is no same-day flag on this business.",
+    ],
+    faqs: [
+      { q: "Is Billings Christian County?", a: "Yes. Cross west and you are in Lawrence County, where the county says it does not issue building permits in unincorporated areas." },
+      { q: "What fails first in the wind?", a: "Gates, gutter hangers, and vinyl corners." },
+      { q: "Do you serve the highway edge and in-town streets?", a: "Yes. Send the address." },
+      { q: "Can you patch siding?", a: "When a matching piece exists and the wall behind it is dry." },
+      { q: "Are rentals included?", a: "Yes." },
+      { q: "How is the drive counted?", a: "Computed from downtown Springfield to central Billings, then adjusted for road distance. Your county road may add minutes." },
+      { q: "What will you not do?", a: "Electrical, plumbing, gas, HVAC, roofs, and structural rebuilds." },
+    ],
+  },
+  highlandville: {
+    quick:
+      "Highlandville, Missouri is a Christian County city south of Nixa, not the Highland Springs golf neighborhood. Handyman work covers decks, fences, doors, screens, and gutters. Send photos. Trade work is referred out.",
+    landmarks: ["Highlandville is south of Nixa on the way toward the James River hills.", "Fremont Hills and Ozark are north and east.", "Highland Springs, the gated golf area, is a different place closer to Springfield."],
+    housingEra: "Small-city and ridge lots in southern Christian County. Houses often have a deck or a porch because the ground is not flat.",
+    repairs: [
+      { name: "Hillside deck rails", reason: "Stairs and rails move on sloped lots." },
+      { name: "Screens", reason: "Wind on southern ridges tears mesh." },
+      { name: "Gate drag", reason: "Posts walk downhill." },
+      { name: "Door settlement", reason: "Sloped lots settle and doors go out of square." },
+      { name: "Gutter extensions", reason: "Water has to be carried away from a foundation on a hill, not just out of the trough." },
+      { name: "Exterior caulk", reason: "Sun on south walls opens joints." },
+    ],
+    paragraphs: [
+      "Highlandville and Highland Springs are not the same search. Highlandville is the Christian County city south of Nixa. Highland Springs is a golf and gated area nearer Springfield. This page is the city.",
+      "Slopes change decks and gutters. A downspout that dumps at the high side of a foundation is a photo we want. A pretty shot of the gutter face is not enough.",
+      "Christian County's building office is in Ozark and covers unincorporated land. Highlandville's city rules are the question inside the limits. We refer licensed trades.",
+      "Nixa is the closer large suburb. Many Highlandville residents shop there. The house is still Highlandville for the estimate.",
+    ],
+    faqs: [
+      { q: "Highlandville or Highland Springs?", a: "This page is Highlandville, the city. The golf neighborhood has its own URL." },
+      { q: "Why so many deck notes?", a: "Because the lots are hillier than Nixa's flat subdivisions." },
+      { q: "Do you rebuild decks?", a: "No. Repairs on sound framing only." },
+      { q: "Who permits county land?", a: "Christian County Resource Management in Ozark." },
+      { q: "Can you do a door and a rail together?", a: "Yes. That mix is common here." },
+      { q: "What gutter photo is required?", a: "The joint, the outlet, and where the water lands on the slope." },
+      { q: "Is the drive from Springfield listed?", a: "Yes, computed to central Highlandville." },
+    ],
+  },
+};

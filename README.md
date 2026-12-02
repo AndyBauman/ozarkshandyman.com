@@ -1,20 +1,25 @@
 # Ozarks Handyman
 
-Premium local SEO website for `ozarkshandyman.com`, targeting Springfield, Missouri and the Ozarks.
+Next.js site for [ozarkshandyman.com](https://ozarkshandyman.com). It covers small repairs and punch lists in Springfield, Missouri and nearby Ozarks towns.
 
-## Scale
-
-- 18 service pages, each with 20+ FAQs and project examples
-- 10 city area pages
-- 14 Springfield neighborhood pages
-- 17 project examples on `/our-work/`
-
-## Regenerate
+## Develop
 
 ```bash
-python generate_site.py
+npm install
+npm run dev
 ```
 
-## Contact
+Copy `.env.example` to `.env.local` if you want the estimate form to send mail through Resend. Without `RESEND_API_KEY`, the form still accepts the lead and logs it. The visitor is not shown a mail error.
 
-Public email: `contact@ozarkshandyman.com`
+## Production
+
+```bash
+npm run build
+npm start
+```
+
+`npm run build` runs the Next.js build, then checks titles, descriptions, word counts, FAQ schema, and the legacy URLs that must stay live.
+
+After a production deploy, `npm run indexnow` submits the public URLs. Set `RESEND_API_KEY` in Vercel for Production and Preview. `LEAD_TO_EMAIL` defaults to `balcodesign@gmail.com`. `LEAD_FROM_EMAIL` defaults to `Ozarks Handyman <onboarding@resend.dev>`.
+
+The old Python generator is in `legacy/`. Do not run it to publish the site.
