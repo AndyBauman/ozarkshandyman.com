@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Contact Ozarks Handyman</title>
-  <meta name="description" content="Contact Ozarks Handyman for premium handyman estimates in Springfield MO. Email contact@ozarkshandyman.com with photos and your repair list.">
+  <meta name="description" content="Request a handyman estimate in Springfield MO and the Ozarks. Send your repair list, city and photos through our online form.">
   <link rel="canonical" href="https://ozarkshandyman.com/contact/">
   <meta property="og:title" content="Contact Ozarks Handyman">
-  <meta property="og:description" content="Contact Ozarks Handyman for premium handyman estimates in Springfield MO. Email contact@ozarkshandyman.com with photos and your repair list.">
+  <meta property="og:description" content="Request a handyman estimate in Springfield MO and the Ozarks. Send your repair list, city and photos through our online form.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ozarkshandyman.com/contact/">
   <meta property="og:image" content="https://ozarkshandyman.com/assets/images/suburban-home.jpg">
@@ -122,18 +122,25 @@
         <div class="hero-copy-block">
           <p class="eyebrow">Springfield Missouri Handyman</p>
           <h1>Request a Handyman Estimate</h1>
-          <p class="hero-copy">Contact Ozarks Handyman for premium handyman estimates in Springfield MO. Email contact@ozarkshandyman.com with photos and your repair list.</p>
-          <div class="button-row">
-            <a class="button primary" href="/contact/">Request an Estimate</a>
-            <a class="button secondary light" href="mailto:contact@ozarkshandyman.com">contact@ozarkshandyman.com</a>
-          </div>
+          <p class="hero-copy">Request a handyman estimate in Springfield MO and the Ozarks. Send your repair list, city and photos through our online form.</p>
+          <div class="button-row"><a class="button primary" href="#estimate-form">Request an Estimate</a><a class="button secondary light" href="/services/">Browse Services</a></div>
           <p class="reassurance">Serving Springfield, Missouri and surrounding Ozarks communities.</p>
         </div>
       </div>
     </section>
 
     
-    <section class="section"><div class="container two-col"><div><p class="eyebrow">Start Here</p><h2>Tell us about your home and repair list.</h2><p>Email <a href="mailto:contact@ozarkshandyman.com">contact@ozarkshandyman.com</a> with your neighborhood, photos, and timeline.</p><ul class="check-list"><li>City or Springfield neighborhood</li><li>Photos of each repair area</li><li>Whether this is pre-sale, move-in, rental or routine maintenance</li><li>Your preferred timing</li></ul></div><form class="contact-form panel" action="mailto:contact@ozarkshandyman.com" method="post" enctype="text/plain"><label>Name <input name="name" required></label><label>Email <input type="email" name="email" required></label><label>City / Neighborhood <input name="city"></label><label>Repair List <textarea name="message" rows="7" required></textarea></label><button class="button primary" type="submit">Send Request</button></form></div></section>
+    <section class="section"><div class="container two-col contact-layout"><div><p class="eyebrow">Start Here</p><h2>Tell us about your home and repair list.</h2><p>Fill in the form with your neighborhood, timeline and a few photos. Photos let us price the work accurately before anyone visits.</p><ul class="check-list"><li>City or Springfield neighborhood</li><li>Photos of each repair area</li><li>Whether this is pre-sale, move-in, rental or routine maintenance</li><li>Your preferred timing</li></ul></div><form id="estimate-form" class="contact-form panel" action="/api/lead" method="post" data-lead-form>
+      <div class="form-row"><label>Name <input name="name" autocomplete="name" required></label><label>Email <input type="email" name="email" autocomplete="email" required></label></div>
+      <div class="form-row"><label><span>Phone <span class="optional">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label><label>City / Neighborhood <input name="city" autocomplete="address-level2" placeholder="e.g. Nixa, Rountree"></label></div>
+      <div class="form-row"><label>Service <select name="service"><option value="">Choose one, or several below</option><option>Drywall Repair</option><option>Door Repair</option><option>Fence Repair</option><option>Deck Repair</option><option>Punch List Handyman</option><option>Rental Property Repairs</option><option>Small Home Repairs</option><option>Trim and Molding Repair</option><option>Cabinet Repair and Hardware</option><option>Tile and Backsplash Repair</option><option>Caulking and Weather Sealing</option><option>TV Mounting and Fixture Installation</option><option>Custom Shelving and Carpentry Accents</option><option>Pre-Sale Home Prep</option><option>Estate Maintenance</option><option>Gutter and Downspout Repair</option><option>Screen Repair</option><option>Interior Paint Touch-Ups</option><option>Something else</option></select></label><label>Timing <select name="timeline"><option value="">Select</option><option>As soon as possible</option><option>Within 2 weeks</option><option>Within a month</option><option>Flexible</option><option>Before a listing or closing date</option></select></label></div>
+      <label>Repair List <textarea name="message" rows="6" required placeholder="List each repair. Room, size and what's wrong helps most."></textarea></label>
+      <label class="photo-field"><span>Photos <span class="optional">(up to 4, optional)</span></span><input type="file" name="photos" accept="image/*" multiple data-photos></label>
+      <label class="hp" aria-hidden="true">Company website <input name="company_website" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="page" value="/contact/">
+      <button class="button primary" type="submit">Send Estimate Request</button>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form></div></section>
     
   </main>
 
@@ -145,7 +152,7 @@
       </div>
       <div>
         <strong>Contact</strong>
-        <p><a href="mailto:contact@ozarkshandyman.com">contact@ozarkshandyman.com</a></p>
+        <p><a href="/contact/">Request an estimate</a><br>Send your repair list and photos online.</p>
       </div>
       <div>
         <strong>Signature Services</strong>

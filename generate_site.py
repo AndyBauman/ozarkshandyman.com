@@ -69,8 +69,12 @@ def layout(
     body: str,
     hero_image_key: str = "ozarks_hills",
     schema: list[dict] | None = None,
+    robots: str = "",
+    hero_actions: bool = True,
 ) -> str:
     canonical = url_for(path)
+    estimate_href = "#estimate-form" if path == "/contact/" else "/contact/"
+    hero_buttons = f'<div class="button-row"><a class="button primary" href="{estimate_href}">Request an Estimate</a><a class="button secondary light" href="/services/">Browse Services</a></div>' if hero_actions else ""
     hero_src = image_src(hero_image_key)
     schema = schema or []
     schema_json = ""
@@ -86,7 +90,7 @@ def layout(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{escape(title)}</title>
   <meta name="description" content="{escape(description)}">
-  <link rel="canonical" href="{canonical}">
+  <link rel="canonical" href="{canonical}">{f'\n  <meta name="robots" content="{robots}">' if robots else ""}
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:type" content="website">
@@ -121,10 +125,7 @@ def layout(
           <p class="eyebrow">{escape(eyebrow)}</p>
           <h1>{escape(h1)}</h1>
           <p class="hero-copy">{escape(description)}</p>
-          <div class="button-row">
-            <a class="button primary" href="/contact/">Request an Estimate</a>
-            <a class="button secondary light" href="mailto:{EMAIL}">{EMAIL}</a>
-          </div>
+          {hero_buttons}
           <p class="reassurance">Serving Springfield, Missouri and surrounding Ozarks communities.</p>
         </div>
       </div>
@@ -141,7 +142,7 @@ def layout(
       </div>
       <div>
         <strong>Contact</strong>
-        <p><a href="mailto:{EMAIL}">{EMAIL}</a></p>
+        <p><a href="/contact/">Request an estimate</a><br>Send your repair list and photos online.</p>
       </div>
       <div>
         <strong>Signature Services</strong>
@@ -299,10 +300,10 @@ def home() -> None:
     <section class="section cta">
       <div class="container">
         <h2>Ready for a shorter repair list?</h2>
-        <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with photos and your property location in Springfield or the surrounding Ozarks.</p>
+        <p>Send your repair list, a few photos and your property location in Springfield or the surrounding Ozarks through the estimate form.</p>
         <div class="button-row centered">
           <a class="button primary" href="/contact/">Request an Estimate</a>
-          <a class="button secondary light" href="mailto:{EMAIL}">Email Us</a>
+          <a class="button secondary light" href="/our-work/">See Project Examples</a>
         </div>
       </div>
     </section>
@@ -385,7 +386,7 @@ def service_page(service) -> None:
         <div>
           <p class="eyebrow">Local Context</p>
           <h2>{service.name} across Springfield, Nixa, Ozark, and nearby communities.</h2>
-          <p>We serve homeowners in {", ".join(a.label for a in CITY_AREAS[:6])} and select Springfield neighborhoods. Email {EMAIL} with photos and your city or neighborhood for a clear estimate.</p>
+          <p>We serve homeowners in {", ".join(a.label for a in CITY_AREAS[:6])} and select Springfield neighborhoods. Send photos and your city or neighborhood through the <a href="/contact/">estimate form</a> for a clear estimate.</p>
           <div class="pill-row">{area_pills}</div>
         </div>
       </div>
@@ -482,7 +483,7 @@ def area_page(area) -> None:
           <p class="eyebrow">Nearby Areas</p>
           <h2>Also serving communities near {area.label}.</h2>
           <div class="pill-row">{nearby}</div>
-          <p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with photos and mention {area.label} for a clear estimate.</p>
+          <p>Send photos through the <a href="/contact/">estimate form</a> and mention {area.label} for a clear estimate.</p>
         </div>
       </div>
     </section>
@@ -498,6 +499,25 @@ def area_page(area) -> None:
     """
     path = f"/areas/{area.slug}/"
     write(path, layout(title=area.title, description=area.description, path=path, h1=f"Handyman Services in {label}", body=body, hero_image_key=area.image_key, schema=[local_business_schema(), breadcrumb_schema([("Home", "/"), ("Areas", "/areas/"), (area.label, path)]), faq_schema(area.faqs)]))
+
+
+TIMELINES = ["As soon as possible", "Within 2 weeks", "Within a month", "Flexible", "Before a listing or closing date"]
+
+
+def contact_form() -> str:
+    service_opts = "".join(f'<option>{escape(s.name)}</option>' for s in SERVICES)
+    timeline_opts = "".join(f"<option>{escape(t)}</option>" for t in TIMELINES)
+    return f"""<form id="estimate-form" class="contact-form panel" action="/api/lead" method="post" data-lead-form>
+      <div class="form-row"><label>Name <input name="name" autocomplete="name" required></label><label>Email <input type="email" name="email" autocomplete="email" required></label></div>
+      <div class="form-row"><label><span>Phone <span class="optional">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label><label>City / Neighborhood <input name="city" autocomplete="address-level2" placeholder="e.g. Nixa, Rountree"></label></div>
+      <div class="form-row"><label>Service <select name="service"><option value="">Choose one, or several below</option>{service_opts}<option>Something else</option></select></label><label>Timing <select name="timeline"><option value="">Select</option>{timeline_opts}</select></label></div>
+      <label>Repair List <textarea name="message" rows="6" required placeholder="List each repair. Room, size and what's wrong helps most."></textarea></label>
+      <label class="photo-field"><span>Photos <span class="optional">(up to 4, optional)</span></span><input type="file" name="photos" accept="image/*" multiple data-photos></label>
+      <label class="hp" aria-hidden="true">Company website <input name="company_website" tabindex="-1" autocomplete="off"></label>
+      <input type="hidden" name="page" value="/contact/">
+      <button class="button primary" type="submit">Send Estimate Request</button>
+      <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    </form>"""
 
 
 def supporting_pages() -> None:
@@ -516,7 +536,7 @@ def supporting_pages() -> None:
     global_faqs = (
         ("What areas does Ozarks Handyman serve?", f"We serve {', '.join(a.label for a in CITY_AREAS)} and Springfield neighborhoods including {', '.join(a.label for a in NEIGHBORHOOD_AREAS[:8])}."),
         ("What makes Ozarks Handyman different?", "We focus on refined workmanship, clear written scope, and repairs suited to executive homes and discerning homeowners."),
-        ("How do I request an estimate?", f"Email {EMAIL} with photos, your city or neighborhood, and a repair list."),
+        ("How do I request an estimate?", "Use the estimate form on our contact page. Add photos, your city or neighborhood, and a repair list."),
         ("Do you offer estate maintenance?", "Yes. Estate maintenance is a signature service for recurring repair lists and seasonal tune-ups."),
         ("Do you help with pre-sale repairs?", "Yes. Pre-sale home prep is a core service for listings across Springfield and the Ozarks."),
     )
@@ -537,12 +557,111 @@ def supporting_pages() -> None:
 
     write("/faq/", layout(title=f"Handyman FAQ Springfield MO | {BUSINESS_NAME}", description="Comprehensive handyman FAQ for Springfield Missouri and the Ozarks.", path="/faq/", h1="Handyman FAQ", hero_image_key="ozarks_hills", body=f'<section class="section"><div class="container section-heading"><p class="eyebrow">FAQ</p><h2>{len(all_faqs)}+ questions</h2></div><div class="container faq-grid">{faq_html(all_faqs)}</div></section>', schema=[local_business_schema(), breadcrumb_schema([("Home", "/"), ("FAQ", "/faq/")]), faq_schema(all_faqs)]))
 
-    write("/contact/", layout(title=f"Contact {BUSINESS_NAME}", description="Contact Ozarks Handyman for premium handyman estimates in Springfield MO. Email contact@ozarkshandyman.com with photos and your repair list.", path="/contact/", h1="Request a Handyman Estimate", hero_image_key="suburban_home", body=f"""
-    <section class="section"><div class="container two-col"><div><p class="eyebrow">Start Here</p><h2>Tell us about your home and repair list.</h2><p>Email <a href="mailto:{EMAIL}">{EMAIL}</a> with your neighborhood, photos, and timeline.</p><ul class="check-list"><li>City or Springfield neighborhood</li><li>Photos of each repair area</li><li>Whether this is pre-sale, move-in, rental or routine maintenance</li><li>Your preferred timing</li></ul></div><form class="contact-form panel" action="mailto:{EMAIL}" method="post" enctype="text/plain"><label>Name <input name="name" required></label><label>Email <input type="email" name="email" required></label><label>City / Neighborhood <input name="city"></label><label>Repair List <textarea name="message" rows="7" required></textarea></label><button class="button primary" type="submit">Send Request</button></form></div></section>
+    write("/contact/", layout(title=f"Contact {BUSINESS_NAME}", description="Request a handyman estimate in Springfield MO and the Ozarks. Send your repair list, city and photos through our online form.", path="/contact/", h1="Request a Handyman Estimate", hero_image_key="suburban_home", body=f"""
+    <section class="section"><div class="container two-col contact-layout"><div><p class="eyebrow">Start Here</p><h2>Tell us about your home and repair list.</h2><p>Fill in the form with your neighborhood, timeline and a few photos. Photos let us price the work accurately before anyone visits.</p><ul class="check-list"><li>City or Springfield neighborhood</li><li>Photos of each repair area</li><li>Whether this is pre-sale, move-in, rental or routine maintenance</li><li>Your preferred timing</li></ul></div>{contact_form()}</div></section>
     """, schema=[local_business_schema(), breadcrumb_schema([("Home", "/"), ("Contact", "/contact/")])]))
 
     write("/reviews/", layout(title=f"Reviews | {BUSINESS_NAME}", description="Customer reviews for Ozarks Handyman in Springfield MO.", path="/reviews/", h1="Customer Reviews", body='<section class="section"><div class="container narrow"><h2>Real reviews only</h2><p>Add verified customer feedback here as it becomes available. We do not publish invented testimonials.</p></div></section>', schema=[local_business_schema()]))
-    write("/privacy/", layout(title="Privacy Policy", description="Privacy policy for Ozarks Handyman.", path="/privacy/", h1="Privacy Policy", body=f'<section class="section"><div class="container narrow"><p>We collect estimate request information you submit, including name, email, city, and repair details. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p></div></section>', schema=[local_business_schema()]))
+    write("/thank-you/", layout(title=f"Request Received | {BUSINESS_NAME}", description="Your estimate request was received.", path="/thank-you/", h1="Request Received", robots="noindex, follow", hero_actions=False, hero_image_key="suburban_home", body=f'<section class="section"><div class="container narrow"><h2>Thanks, your repair list is in.</h2><p>We review every request with its photos and reply by email with questions or next steps. If you think of another item, send a new request from the <a href="/contact/">contact page</a> and mention it was added.</p><div class="button-row"><a class="button primary" href="/services/">Browse Services</a><a class="button secondary dark" href="/our-work/">See Project Examples</a></div></div></section>'))
+    write("/privacy/", layout(title="Privacy Policy", description="Privacy policy for Ozarks Handyman.", path="/privacy/", h1="Privacy Policy", body=f'<section class="section"><div class="container narrow"><p>We collect the estimate request information you submit, including name, email, phone, city, repair details and any photos you attach. We use it only to respond to your request and plan the work. Questions about your information: use the <a href="/contact/">contact form</a>.</p></div></section>', schema=[local_business_schema()]))
+
+
+SITE_JS = r"""(function () {
+  var button = document.querySelector('[data-menu-button]');
+  var nav = document.querySelector('[data-site-nav]');
+  if (button && nav) {
+    button.addEventListener('click', function () {
+      var open = nav.classList.toggle('open');
+      button.setAttribute('aria-expanded', String(open));
+    });
+  }
+
+  var form = document.querySelector('[data-lead-form]');
+  if (!form) return;
+  var status = form.querySelector('[data-form-status]');
+  var submit = form.querySelector('button[type=submit]');
+  var photoInput = form.querySelector('[data-photos]');
+  var FIELDS = ['name', 'email', 'phone', 'city', 'service', 'timeline', 'message', 'page', 'company_website'];
+
+  function setStatus(msg, kind) {
+    status.textContent = msg || '';
+    status.className = 'form-status' + (kind ? ' ' + kind : '');
+  }
+
+  if (new URLSearchParams(location.search).get('error')) {
+    setStatus('Your request did not go through. Please check the form and send it again.', 'error');
+  }
+
+  if (photoInput) {
+    photoInput.addEventListener('change', function () {
+      var n = photoInput.files ? photoInput.files.length : 0;
+      if (n > 4) setStatus('Only the first 4 photos will be sent.', 'error');
+      else if (n) setStatus(n + (n === 1 ? ' photo' : ' photos') + ' ready to send.', 'ok');
+      else setStatus('');
+    });
+  }
+
+  function encode(img, max, quality) {
+    var scale = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    var c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * scale);
+    c.height = Math.round(img.naturalHeight * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', quality);
+  }
+
+  function shrink(file) {
+    return new Promise(function (resolve) {
+      if (!/^image\//.test(file.type)) return resolve(null);
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function () {
+        var data = encode(img, 1600, 0.78);
+        if (data.length > 1100000) data = encode(img, 1280, 0.6);
+        URL.revokeObjectURL(url);
+        resolve(data.length > 1150000 ? null : { name: file.name.replace(/\.[^.]+$/, '') + '.jpg', data: data });
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); resolve(null); };
+      img.src = url;
+    });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var fd = new FormData(form);
+    var payload = {};
+    FIELDS.forEach(function (k) { payload[k] = String(fd.get(k) || '').trim(); });
+    if (!payload.name || !payload.email || !payload.message) {
+      setStatus('Add your name, email and repair list, then send again.', 'error');
+      return;
+    }
+    var label = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = 'Sending...';
+    var files = photoInput && photoInput.files ? Array.prototype.slice.call(photoInput.files, 0, 4) : [];
+    setStatus(files.length ? 'Preparing photos...' : '');
+
+    Promise.all(files.map(shrink)).then(function (photos) {
+      payload.photos = photos.filter(Boolean);
+      return fetch(form.getAttribute('action'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.ok && j.ok) { window.location.href = '/thank-you/'; return; }
+        throw new Error(j.error || 'Your request did not go through. Please try again.');
+      });
+    }).catch(function (err) {
+      var msg = err && err.message && !/fetch|network|load/i.test(err.message) ? err.message : 'Connection problem. Check your signal and send again.';
+      setStatus(msg, 'error');
+      submit.disabled = false;
+      submit.textContent = label;
+    });
+  });
+})();
+"""
 
 
 def assets() -> None:
@@ -578,13 +697,20 @@ a{color:inherit}.container{width:min(1200px,calc(100% - 40px));margin-inline:aut
 .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pill{display:inline-flex;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 15px;text-decoration:none;font-weight:800;color:var(--brand)}
 .centered-action{text-align:center;margin-top:26px}.centered{justify-content:center}.faq-grid details{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:10px 0}
 .faq-grid summary{cursor:pointer;font-weight:800}.contact-form{display:grid;gap:14px}.contact-form label{display:grid;gap:6px;font-weight:700}
-.contact-form input,.contact-form textarea{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fff}
+.contact-form input,.contact-form textarea,.contact-form select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;background:#fff}
+.contact-form{position:relative}.contact-layout{align-items:start}.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.contact-form input:focus,.contact-form textarea:focus,.contact-form select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.contact-form input[type=file]{padding:10px;background:var(--bg)}.optional{font-weight:500;color:var(--muted);font-size:.85rem}
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-status{margin:0;min-height:1.4em;font-weight:700;color:var(--muted)}.form-status.error{color:#a33a2b}.form-status.ok{color:var(--brand)}
+.button:disabled{opacity:.65;cursor:wait}.button:focus-visible,.contact-form a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.secondary.dark{border-color:var(--ink);color:var(--ink)}
 .cta{background:linear-gradient(135deg,var(--brand),#123126);color:#fff;text-align:center}.cta p{color:#e7ece8}.narrow{max-width:820px}
 .site-footer{background:var(--ink);color:#fff;padding:52px 0 24px}.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}.footer-grid p,.footer-grid a{color:#d5d9de}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-top:18px;display:flex;justify-content:space-between;color:#d5d9de}
-@media (max-width:900px){.menu-button{display:inline-flex;margin-left:auto}.site-nav{display:none;position:absolute;left:20px;right:20px;top:76px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;flex-direction:column}.site-nav.open{display:flex}.header-cta{display:none}.two-col,.footer-grid,.trust-bar,.card-grid{grid-template-columns:1fr}.hero-copy-block h1{font-size:2.6rem}.section{padding:56px 0}}
+@media (max-width:900px){.menu-button{display:inline-flex;margin-left:auto}.site-nav{display:none;position:absolute;left:20px;right:20px;top:76px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;flex-direction:column}.site-nav.open{display:flex}.header-cta{display:none}.two-col,.footer-grid,.trust-bar,.card-grid,.form-row{grid-template-columns:1fr}.hero-copy-block h1{font-size:2.6rem}.section{padding:56px 0}}
 """, encoding="utf-8")
-    (ROOT / "assets" / "site.js").write_text("const button=document.querySelector('[data-menu-button]');const nav=document.querySelector('[data-site-nav]');if(button&&nav){button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));});}", encoding="utf-8")
+    (ROOT / "assets" / "site.js").write_text(SITE_JS, encoding="utf-8")
 
 
 def technical_files() -> None:
